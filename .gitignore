@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# private data
+data/
+*.parquet
+*.jsonl
+*.csv
+
+# secrets
+.env
+*.pem
+
+# python
+__pycache__/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# notebooks
+.ipynb_checkpoints/
