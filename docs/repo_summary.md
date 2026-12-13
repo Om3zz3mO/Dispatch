@@ -99,14 +99,14 @@ D is provisional until the owner and priority check is done (section 7).
 |---|---|---|---|---|---|
 | vscode | 192,479 | .github/CODEOWNERS | `important` (check) | strong | no |
 | home-assistant | 28,831 | CODEOWNERS | none | strong | no |
-| kubernetes | 20,257 | none found (3 paths) | `priority/*`, `needs-priority` | strong | yes |
-| pytorch | 13,107 | none found | `high priority`, `low priority` | strong | partly |
+| kubernetes | 20,257 | OWNERS (root, different format) | `priority/*`, `needs-priority` | strong | yes |
+| pytorch | 13,107 | none found (4 paths) | `high priority`, `low priority` | strong | partly |
 | airflow | 4,327 | .github/CODEOWNERS | `priority:critical/high/medium/low` | good | yes |
 | pandas | 2,559 | .github/CODEOWNERS | none | good | no |
-| deno | 2,400 | none found | `high priority` | good | partly |
+| deno | 2,400 | none found (4 paths) | `high priority` | good | partly |
 | node | 773 | .github/CODEOWNERS | none | marginal | no |
-| scikit-learn | 334 | none found | `High Priority`, `Low Priority` | marginal | yes |
-| numpy | 259 | none found | `Priority: high`, `Priority: low` | marginal | yes |
+| scikit-learn | 334 | none found (4 paths) | `High Priority`, `Low Priority` | marginal | yes |
+| numpy | 259 | none found (4 paths) | `Priority: high`, `Priority: low` | marginal | yes |
 - Year spread of duplicates (for the time split, especially pytorch).
 - Multi-label overlap (issues with two class labels are dropped).
 - Public datasets: NLBSE'23, NLBSE'24, GitBugs, LogChunks, workflow-failure study, JetBrains/CI-Repair, and the sandbox.
