@@ -189,3 +189,23 @@ sources:
     accessed: 2026-12-13
     md5_zip: aafa45079bdae44e340f4474ca5c4340
     notes: "797 Travis CI logs, 80 repos, 29 languages; XML per repo with Log path, Keywords, Category, Chunk. Licence CC-BY-4.0 read on the Zenodo page 2026-12-13; attribution required (Brandt, Panichella, Zaidman, Beller, MSR 2020). Raw logs stay private. Supports evidence match only, no culprit commit. Travis-era format; alignment with GitHub Actions logs may be hard (Week 4 trigger). Use about 40 cases, one per repo; consecutive builds of one repo are near-identical, so dedupe by chunk text. Selection 2026-12-13: 490 of 797 eligible (80% of chunk lines found, log under 300 KB; 203 and 104 excluded); 40 cases selected, one per repo, 29 languages, 17 developer-validated. Case IDs in splits/logchunks_cases.json."
+
+  - id: ci_repair_jetbrains
+    kind: dataset
+    task: "C"
+    tier: 1
+    url: https://huggingface.co/datasets/JetBrains-Research/lca-ci-builds-repair
+    licence: none-stated
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    notes: "Long Code Arena CI builds repair (HF). Checked 2026-12-13: 68 rows from 29 Python repos (the leaderboard page says 77 and 32, so rows may have been removed), single test split. Fields: logs, diff, difficulty (0:36, 1:7, 2:19, 3:6; the paper documents 1-3, so 0 is undefined: do not use), sha_fail, sha_success, changed_files, commit_link, commit_date. All 68 sha_fail commits resolve via the GitHub API; all rows have changed_files; 1 log over 300 KB. No dataset licence in the card: it says only that source repos are permissive and datapoints can be removed on request; Terms of use on the Long Code Arena page still to read. Private, evaluation only, never redistribute. Score file-level hit@1 on changed_files; sha_fail is only a commit-level proxy. No no-culprit cases."
+
+  - id: workflow_failure_study
+    kind: dataset
+    task: "C"
+    tier: 1
+    url: https://github.com/zhengly1/workflow_failure
+    licence: none-stated
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    notes: "Replication package of 'Why Do GitHub Actions Workflows Fail? An Empirical Study'. Checked 2026-12-13: replication-labeling.xlsx has 375 labelled failed jobs from 260 projects (Compilation 151, Testing 120, Environment/Configurations 48, Quality 44, GitHub Issues 12); selection query in results.json is Java only; mostly Maven/Gradle steps. No LICENSE file in the clone: private, evaluation only. No logs and no culprit commit; logs must be fetched from job URLs, and the 2023 runs may have expired (test with scripts/data/wf_log_check.py). Role depends on that test."
