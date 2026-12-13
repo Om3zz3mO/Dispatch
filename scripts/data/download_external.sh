@@ -5,7 +5,7 @@ OUT=data/external
 mkdir -p "$OUT/nlbse24" "$OUT/logchunks" "$OUT/gitbugs"
 HASHES="$OUT/hashes.txt"; : > "$HASHES"
 
-# --- NLBSE'24 (AGPL-3.0 repo; licence still to confirm) ---
+# --- NLBSE'24 (no LICENSE file; evaluation only, never redistribute) ---
 for s in train test; do
   f="$OUT/nlbse24/issues_$s.csv"
   [ -s "$f" ] || curl -fL "https://raw.githubusercontent.com/nlbse2024/issue-report-classification/main/data/issues_$s.csv" -o "$f"

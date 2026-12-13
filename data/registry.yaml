@@ -172,10 +172,10 @@ sources:
     sha256_train_csv: 18dc42a30aa33dccadb723ad3baeb164d38bff521496f985ca2791c26b8939f5
     sha256_test_csv: 4f7d8619d4e5adbea126e548fd8c214449288f3a93bb3bc130c54cd307af7e85
     columns: repo, created_at, label, title, body
-    licence: unverified
-    licence_checked: null
+    licence: none-stated
+    licence_checked: 2026-12-13
     accessed: 2026-12-13
-    notes: "About 3,000 issues, 5 repos (react, tensorflow, vscode, bitcoin, opencv per a participant paper; confirm), 3 classes, 50/50 split, Jan 2022 to Sep 2023. Cross-repo test for task A: vscode overlaps our training repo, report it separately. Check overlap with NLBSE'23 by title+body hash. Licence not yet read."
+    notes: "About 3,000 issues, 5 repos (react, tensorflow, vscode, bitcoin, opencv per a participant paper; confirm), 3 classes, 50/50 split, Jan 2022 to Sep 2023. Cross-repo test for task A: vscode overlaps our training repo, report it separately. Check overlap with NLBSE'23 by title+body hash. Licence not yet read. No LICENSE file in the repo (checked 2026-12-13): use privately for evaluation only, never redistribute, never train on it. Overlap with NLBSE'23 by exact title+body: 153 of 1,500 test rows (bitcoin 65, react 41, tensorflow 40, opencv 7, vscode 0) and 129 of 1,500 train rows. Remove NLBSE'23 train rows that appear in the NLBSE'24 test set; report the full test set and the test set without the 153 overlapping rows. vscode vs our own collected issues is still to check in Week 2 (text hash plus created_at)."
 
   - id: logchunks
     kind: dataset
