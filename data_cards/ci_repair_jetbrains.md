@@ -1,6 +1,6 @@
 # ci_repair_jetbrains
 
-- Source: https://huggingface.co/datasets/JetBrains-Research/lca-ci-builds-repair (Long Code Arena, JetBrains Research). Revision: <revision>. test.jsonl sha256: <hash>.
+- Source: https://huggingface.co/datasets/JetBrains-Research/lca-ci-builds-repair (Long Code Arena, JetBrains Research). Revision: ebf12dad7a97c3c0cdc38705403d8bc8ddde47dc. test.jsonl sha256: 1ba2bff86f6379da309d5970a33fdf20d3675029606696cdbb0a7012cec4fe0d.
 - Licence: none stated for the dataset (checked 2026-12-13). The card says source repos are permissive (MIT, Apache-2.0, BSD) and datapoints can be removed on request. Terms of use on the Long Code Arena page still to read. Private, evaluation only, never redistributed.
 - Used for: C (evaluation only), Tier 1. About 40 of 68 cases, chosen in Week 4 for repo spread.
 - Content: 68 failed GitHub Actions workflows from 29 Python repos; fields logs, diff, sha_fail, sha_success, changed_files, commit_link, commit_date, workflow, difficulty.
