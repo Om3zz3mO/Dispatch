@@ -142,10 +142,16 @@ sources:
     task: "A"
     tier: 1
     url: https://github.com/nlbse2023/issue-report-classification
+    download_train: https://tickettagger.blob.core.windows.net/datasets/nlbse23-issue-classification-train.csv.tar.gz
+    download_test: https://tickettagger.blob.core.windows.net/datasets/nlbse23-issue-classification-test.csv.tar.gz
+    sha256_train_tar: 090d64c456b47b26314ac3abac559928167e0f0830da68e1461de2fcb355d42d
+    sha256_test_tar: f625dc78af6139b94623004dcbe575b5dfb6dc3293b7e9fa2fa109352d1cdf0e
+    sha256_train_csv: 1a914b8c737e6067c452f56aec6e03a87b347159ba797cf677db17a2eb75ee24
+    sha256_test_csv: 97baf4adbb5ed834aebf0fd2cb5ac565f98eda68e54b1125ab635d9d225b68a4
     licence: AGPL-3.0
     licence_checked: 2026-12-13
     accessed: 2026-12-13
-    notes: "1.4M issues, 4 classes, English only, 90/10 split. Licence AGPL-3.0 is shown on the repo (a public archive, updated 2023-01-25); no separate data licence seen. Do not copy their code into this repo. If AGPL is judged a problem: trigger, move task A to Tier 2. Still to check: README download link and whether the data has a repo column."
+    notes: "1.4M issues, 4 classes, English only, 90/10 split. Licence AGPL-3.0 is shown on the repo (a public archive, updated 2023-01-25); no separate data licence seen. Do not copy their code into this repo. If AGPL is judged a problem: trigger, move task A to Tier 2. Checked 2026-12-13: no repo or date column (columns: id, labels, title, body, author_association), so no repo or time split from this source. Row counts match the competition page (train 1,275,881; test 142,320). Findings: ids are not unique (train 29,728 ids repeat: 26,662 identical, 248 same text with different label, 2,818 different text); 248 train and 25 test bodies contain a labels block (0.02%); 9,610 test rows (6.8%) have title+body also in train (9,538 with the same label). Cleaning plan: key rows by id plus text hash, drop identical repeats and same-text-conflicting-label issues, remove train rows whose text is in test, strip labels blocks; report the full official test set and a deduped test set."
 
   - id: gitbugs_vscode
     kind: dataset
