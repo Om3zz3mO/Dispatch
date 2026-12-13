@@ -242,4 +242,4 @@ __pycache__/
 .pytest_cache/
 
 # notebooks
-.ipynb_checkpoints/
+.ipynb_checkpoints/docs/tooling.md
