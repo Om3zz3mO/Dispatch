@@ -93,7 +93,20 @@ D is provisional until the owner and priority check is done (section 7).
 
 ## 7. Not measured yet
 
-- **Task D.** Owner is scored against real assignees or CODEOWNERS history (owner match rate, about 200 issues). Priority has no ground truth in the plan; it is an explainable heuristic unless a repo has its own priority labels (airflow confirmed). Per-repo check of priority labels, assigned closed issues and CODEOWNERS is pending.
+- **Task D (checked 2026-12-13).** Owner is scored against later assignees (owner match rate, about 200 issues); every repo has enough assigned closed issues, but "assigned" is not "owner at triage", so hand-check about 20 per repo. Priority is scored only where real level labels exist (airflow, kubernetes, numpy, scikit-learn); elsewhere it is a heuristic shown with its reason.
+
+| Repo | Assigned closed | CODEOWNERS | Priority labels | Owner D | Priority scoreable |
+|---|---|---|---|---|---|
+| vscode | 192,479 | .github/CODEOWNERS | `important` (check) | strong | no |
+| home-assistant | 28,831 | CODEOWNERS | none | strong | no |
+| kubernetes | 20,257 | none found (3 paths) | `priority/*`, `needs-priority` | strong | yes |
+| pytorch | 13,107 | none found | `high priority`, `low priority` | strong | partly |
+| airflow | 4,327 | .github/CODEOWNERS | `priority:critical/high/medium/low` | good | yes |
+| pandas | 2,559 | .github/CODEOWNERS | none | good | no |
+| deno | 2,400 | none found | `high priority` | good | partly |
+| node | 773 | .github/CODEOWNERS | none | marginal | no |
+| scikit-learn | 334 | none found | `High Priority`, `Low Priority` | marginal | yes |
+| numpy | 259 | none found | `Priority: high`, `Priority: low` | marginal | yes |
 - Year spread of duplicates (for the time split, especially pytorch).
 - Multi-label overlap (issues with two class labels are dropped).
 - Public datasets: NLBSE'23, NLBSE'24, GitBugs, LogChunks, workflow-failure study, JetBrains/CI-Repair, and the sandbox.
