@@ -1,0 +1,442 @@
+[
+ {
+  "log": "C/php@php-src/failed/530444639.log",
+  "repo": "php@php-src",
+  "lang": "C",
+  "validated": null,
+  "gold": [
+   615,
+   615
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "C#/powershell@PowerShell/failed/547432434.log",
+  "repo": "powershell@PowerShell",
+  "lang": "C#",
+  "validated": null,
+  "gold": [
+   972,
+   977
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "C++/electron@electron/failed/303191669.log",
+  "repo": "electron@electron",
+  "lang": "C++",
+  "validated": null,
+  "gold": [
+   882,
+   892
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "CSS/twbs@bootstrap/failed/567309876.log",
+  "repo": "twbs@bootstrap",
+  "lang": "CSS",
+  "validated": null,
+  "gold": [
+   356,
+   356
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Clojure/technomancy@leiningen/failed/243309632.log",
+  "repo": "technomancy@leiningen",
+  "lang": "Clojure",
+  "validated": true,
+  "gold": [
+   392,
+   394
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "CoffeeScript/jashkenas@coffeescript/failed/534448088.log",
+  "repo": "jashkenas@coffeescript",
+  "lang": "CoffeeScript",
+  "validated": null,
+  "gold": [
+   997,
+   1058
+  ],
+  "coverage": 0.9649122807017544
+ },
+ {
+  "log": "Elixir/phoenixframework@phoenix/failed/569223522.log",
+  "repo": "phoenixframework@phoenix",
+  "lang": "Elixir",
+  "validated": null,
+  "gold": [
+   765,
+   787
+  ],
+  "coverage": 0.8
+ },
+ {
+  "log": "Erlang/rabbitmq@rabbitmq-server/failed/571824621.log",
+  "repo": "rabbitmq@rabbitmq-server",
+  "lang": "Erlang",
+  "validated": true,
+  "gold": [
+   1403,
+   1404
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Go/getlantern@lantern/failed/525801901.log",
+  "repo": "getlantern@lantern",
+  "lang": "Go",
+  "validated": null,
+  "gold": [
+   2751,
+   2782
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "HTML/necolas@normalize.css/failed/140173233.log",
+  "repo": "necolas@normalize.css",
+  "lang": "HTML",
+  "validated": null,
+  "gold": [
+   2356,
+   2365
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Haskell/purescript@purescript/failed/549447715.log",
+  "repo": "purescript@purescript",
+  "lang": "Haskell",
+  "validated": true,
+  "gold": [
+   2815,
+   2815
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Java/square@retrofit/failed/482520685.log",
+  "repo": "square@retrofit",
+  "lang": "Java",
+  "validated": true,
+  "gold": [
+   2658,
+   3186
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "JavaScript/airbnb@javascript/failed/562099876.log",
+  "repo": "airbnb@javascript",
+  "lang": "JavaScript",
+  "validated": null,
+  "gold": [
+   643,
+   658
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Lisp/syl20bnr@spacemacs/failed/407365973.log",
+  "repo": "syl20bnr@spacemacs",
+  "lang": "Lisp",
+  "validated": null,
+  "gold": [
+   572,
+   575
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Lua/martanne@vis/failed/346413726.log",
+  "repo": "martanne@vis",
+  "lang": "Lua",
+  "validated": true,
+  "gold": [
+   1203,
+   1312
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Objective-C/Realm@realm-cocoa/failed/550968986.log",
+  "repo": "Realm@realm-cocoa",
+  "lang": "Objective-C",
+  "validated": null,
+  "gold": [
+   1536,
+   1572
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "PHP/symfony@symfony/failed/566997029.log",
+  "repo": "symfony@symfony",
+  "lang": "PHP",
+  "validated": null,
+  "gold": [
+   4672,
+   4672
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Perl/sjdy521@Mojo-Webqq/failed/345524470.log",
+  "repo": "sjdy521@Mojo-Webqq",
+  "lang": "Perl",
+  "validated": null,
+  "gold": [
+   833,
+   834
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "PowerShell/pester@Pester/failed/555419018.log",
+  "repo": "pester@Pester",
+  "lang": "PowerShell",
+  "validated": null,
+  "gold": [
+   2043,
+   2065
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Python/vinta@awesome-python/failed/125541453.log",
+  "repo": "vinta@awesome-python",
+  "lang": "Python",
+  "validated": true,
+  "gold": [
+   1169,
+   1171
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "R/twitter@AnomalyDetection/failed/56908634.log",
+  "repo": "twitter@AnomalyDetection",
+  "lang": "R",
+  "validated": null,
+  "gold": [
+   1370,
+   1385
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Ruby/rails@rails/failed/517286749.log",
+  "repo": "rails@rails",
+  "lang": "Ruby",
+  "validated": null,
+  "gold": [
+   2225,
+   2227
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Rust/redox-os@redox/failed/387092985.log",
+  "repo": "redox-os@redox",
+  "lang": "Rust",
+  "validated": true,
+  "gold": [
+   4225,
+   4226
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Scala/twitter@finagle/failed/565242073.log",
+  "repo": "twitter@finagle",
+  "lang": "Scala",
+  "validated": null,
+  "gold": [
+   2257,
+   2258
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Shell/tldr-pages@tldr/failed/564868148.log",
+  "repo": "tldr-pages@tldr",
+  "lang": "Shell",
+  "validated": null,
+  "gold": [
+   646,
+   648
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Swift/vsouza@awesome-ios/failed/566968587.log",
+  "repo": "vsouza@awesome-ios",
+  "lang": "Swift",
+  "validated": true,
+  "gold": [
+   3352,
+   3371
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "TeX/cplusplus@draft/failed/568620326.log",
+  "repo": "cplusplus@draft",
+  "lang": "TeX",
+  "validated": true,
+  "gold": [
+   1263,
+   1263
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "TypeScript/angular@angular/failed/476567056.log",
+  "repo": "angular@angular",
+  "lang": "TypeScript",
+  "validated": true,
+  "gold": [
+   886,
+   887
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "VimL/mhinz@vim-galore/failed/374781325.log",
+  "repo": "mhinz@vim-galore",
+  "lang": "VimL",
+  "validated": true,
+  "gold": [
+   666,
+   666
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "C/git@git/failed/566150972.log",
+  "repo": "git@git",
+  "lang": "C",
+  "validated": null,
+  "gold": [
+   3248,
+   3249
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "C#/NancyFx@Nancy/failed/461393228.log",
+  "repo": "NancyFx@Nancy",
+  "lang": "C#",
+  "validated": null,
+  "gold": [
+   2798,
+   2801
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "C++/bitcoin@bitcoin/failed/567199364.log",
+  "repo": "bitcoin@bitcoin",
+  "lang": "C++",
+  "validated": true,
+  "gold": [
+   1306,
+   1316
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "CSS/jgthms@bulma/failed/437082455.log",
+  "repo": "jgthms@bulma",
+  "lang": "CSS",
+  "validated": null,
+  "gold": [
+   1023,
+   1026
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Clojure/LightTable@LightTable/failed/557191614.log",
+  "repo": "LightTable@LightTable",
+  "lang": "Clojure",
+  "validated": null,
+  "gold": [
+   551,
+   551
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "CoffeeScript/Atom@atom/failed/544815664.log",
+  "repo": "Atom@atom",
+  "lang": "CoffeeScript",
+  "validated": true,
+  "gold": [
+   1113,
+   1200
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Elixir/h4cc@awesome-elixir/failed/506226859.log",
+  "repo": "h4cc@awesome-elixir",
+  "lang": "Elixir",
+  "validated": true,
+  "gold": [
+   2271,
+   2276
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Erlang/processone@ejabberd/failed/557787572.log",
+  "repo": "processone@ejabberd",
+  "lang": "Erlang",
+  "validated": true,
+  "gold": [
+   1792,
+   1792
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Go/ethereum@go-ethereum/failed/566824752.log",
+  "repo": "ethereum@go-ethereum",
+  "lang": "Go",
+  "validated": true,
+  "gold": [
+   2108,
+   2114
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "HTML/google@web-starter-kit/failed/348293982.log",
+  "repo": "google@web-starter-kit",
+  "lang": "HTML",
+  "validated": null,
+  "gold": [
+   2275,
+   2289
+  ],
+  "coverage": 1.0
+ },
+ {
+  "log": "Haskell/koalaman@shellcheck/failed/563381753.log",
+  "repo": "koalaman@shellcheck",
+  "lang": "Haskell",
+  "validated": true,
+  "gold": [
+   396,
+   397
+  ],
+  "coverage": 1.0
+ }
+]
