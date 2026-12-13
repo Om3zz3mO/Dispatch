@@ -1,0 +1,129 @@
+# Dispatch data registry. Metadata only; no issue text.
+sources:
+  - id: repo_microsoft_vscode
+    kind: repo
+    task: "A,B,D"
+    tier: 1
+    url: https://github.com/microsoft/vscode
+    licence: MIT
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "Overlaps GitBugs (VS Code): dedupe before splitting and keep GitBugs items out of the fresh test. Cap its sample so it does not dominate. `debug` is a component label, not a bug label. No docs class."
+
+  - id: repo_pandas_dev_pandas
+    kind: repo
+    task: "A,B,D"
+    tier: 1
+    url: https://github.com/pandas-dev/pandas
+    licence: BSD-3-Clause
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "Cleanest label scheme of the set."
+
+  - id: repo_nodejs_node
+    kind: repo
+    task: "A,B,D"
+    tier: 1
+    url: https://github.com/nodejs/node
+    licence: MIT
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "Label check done: node's only bug-type labels are `confirmed-bug`, `regression` and `debugger` (a component label). `confirmed-bug` is applied after maintainers confirm, so the bug class is a biased subset and unlabelled bug reports are missing. Decide on adding `regression` after the overlap check. GitHub shows NOASSERTION because the LICENSE file bundles third-party notices; main project licence verified by hand."
+
+  - id: repo_denoland_deno
+    kind: repo
+    task: "A,B,D"
+    tier: 1
+    url: https://github.com/denoland/deno
+    licence: MIT
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "Docs class is small."
+
+  - id: repo_apache_airflow
+    kind: repo
+    task: "A,B,D"
+    tier: 1
+    url: https://github.com/apache/airflow
+    licence: Apache-2.0
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "Questions go to GitHub Discussions, so task A has 3 classes here. Per Airflow's contributing docs, questions go to GitHub Discussions. For classes, ignore `provider:docker` and `Stale Bug Report`. `priority:critical` is a real priority label: not a class, but keep it as a signal for task D."
+
+  - id: repo_numpy_numpy
+    kind: repo
+    task: "A,B,D"
+    tier: 1
+    url: https://github.com/numpy/numpy
+    licence: BSD-3-Clause
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "GitHub shows NOASSERTION because of bundled notices; main project licence verified by hand."
+
+  - id: repo_scikit_learn_scikit_learn
+    kind: repo
+    task: "A,D"
+    tier: 1
+    url: https://github.com/scikit-learn/scikit-learn
+    licence: BSD-3-Clause
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "Question class is small."
+
+  - id: repo_kubernetes_kubernetes
+    kind: repo
+    task: "A(test only),D"
+    tier: 1
+    url: https://github.com/kubernetes/kubernetes
+    licence: Apache-2.0
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "Held out entirely from training as the cross-repo test set for task A. Ignore `sig/docs`, `area/docker`, `kind/deprecation`."
+
+  - id: repo_home_assistant_core
+    kind: repo
+    task: "B,D"
+    tier: 1
+    url: https://github.com/home-assistant/core
+    licence: Apache-2.0
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "Type labels look sparse: the four class counts sum to about 1,150 (overlaps not removed) against 74,803 closed issues in my survey. This is a survey observation, not an independently verified fact. Not used for task A. `integration: *` is a family of component labels, not issue types. The `docker` label is unchecked: confirm its meaning from the full label export before excluding it."
+
+  - id: repo_pytorch_pytorch
+    kind: repo
+    task: "B,D"
+    tier: 1
+    url: https://github.com/pytorch/pytorch
+    licence: BSD-3-Clause
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    label_map: scripts/data/label_map.json
+    notes: "No usable bug or question labels, so not used for task A. Native duplicates are probably rarer in older years: check the year spread before the time split. GitHub shows NOASSERTION because of bundled notices; main project licence verified by hand."
+
+  - id: repo_tensorflow_tensorflow
+    kind: repo
+    task: none
+    tier: excluded
+    url: https://github.com/tensorflow/tensorflow
+    licence: Apache-2.0
+    accessed: 2026-12-13
+    notes: "messy label scheme (type:docs-bug counted as bug, type:others), no duplicate signal"
+
+  - id: repo_django_django
+    kind: repo
+    task: none
+    tier: excluded
+    url: https://github.com/django/django
+    licence: BSD-3-Clause
+    accessed: 2026-12-13
+    notes: "issues disabled (uses Trac)"
