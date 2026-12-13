@@ -162,7 +162,7 @@ sources:
     licence: CC-BY-4.0
     licence_checked: 2026-12-13
     accessed: 2026-12-13
-    notes: "VS Code subset: 32,829 reports, 9,272 duplicates, predefined splits. Repo README states CC BY 4.0 for the project; attribution required (cite Patil 2025, arXiv:2504.09651). Overlaps repo_microsoft_vscode: dedupe before splitting."
+    notes: "VS Code folder ms_vscode_bugs: full file vscode_bugs.csv (32,829 rows; columns Issue id, Summary, Created, Resolved, Description, Resolution; created 2015-11-13 to 2024-07-25; 1 repeated id) plus vscode_bugs-combined.csv (9,238 rows: Issue id and a Duplicates list). NO predefined train/test split for VS Code: build a time split with clusters kept together. Ids look like GitHub issue numbers; one id has a leading space. Repo README states CC BY 4.0; attribution required (cite Patil 2025, arXiv:2504.09651). README lists 9,238 duplicates, paper says 9,272; count from the file. Overlaps repo_microsoft_vscode: dedupe by issue number; fresh vscode test uses only issues created after 2024-07-25."
 
   - id: nlbse24
     kind: dataset
@@ -184,8 +184,8 @@ sources:
     url: https://zenodo.org/records/3632351
     sha256_zip: fa2e3d10fc700cfe06b92b286741666a6389b46548356da9f0679c0d89be7fa8
     md5_verified: true
-    licence: unverified
-    licence_checked: null
+    licence: CC-BY-4.0
+    licence_checked: 2026-12-13
     accessed: 2026-12-13
     md5_zip: aafa45079bdae44e340f4474ca5c4340
-    notes: "797 Travis CI logs, 80 repos, 29 languages, labelled failure chunk (XML per repo). Supports evidence match only, no culprit commit. Travis-era format; alignment with GitHub Actions logs may be hard (Week 4 trigger). A Hugging Face mirror claims CC-BY 4.0; confirm on the Zenodo page."
+    notes: "797 Travis CI logs, 80 repos, 29 languages; XML per repo with Log path, Keywords, Category, Chunk. Licence CC-BY-4.0 read on the Zenodo page 2026-12-13; attribution required (Brandt, Panichella, Zaidman, Beller, MSR 2020). Raw logs stay private. Supports evidence match only, no culprit commit. Travis-era format; alignment with GitHub Actions logs may be hard (Week 4 trigger). Use about 40 cases, one per repo; consecutive builds of one repo are near-identical, so dedupe by chunk text."
