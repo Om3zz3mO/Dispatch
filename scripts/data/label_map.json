@@ -1,0 +1,12 @@
+{
+  "microsoft/vscode":          {"bug":["bug"], "feature":["feature-request"], "question":["*question"], "docs":[], "dup":["*duplicate"]},
+  "kubernetes/kubernetes":     {"bug":["kind/bug"], "feature":["kind/feature"], "question":["kind/support"], "docs":["kind/documentation"], "dup":["triage/duplicate"]},
+  "pandas-dev/pandas":         {"bug":["Bug"], "feature":["Enhancement"], "question":["Usage Question"], "docs":["Docs"], "dup":["Duplicate Report"]},
+  "numpy/numpy":               {"bug":["00 - Bug"], "feature":["01 - Enhancement"], "question":["33 - Question"], "docs":["04 - Documentation"], "dup":["50 - Duplicate"]},
+  "scikit-learn/scikit-learn": {"bug":["Bug"], "feature":["New Feature","Enhancement"], "question":["Question"], "docs":["Documentation"], "dup":[]},
+  "nodejs/node":               {"bug":["confirmed-bug"], "feature":["feature request"], "question":["question"], "docs":["doc"], "dup":["duplicate"]},
+  "denoland/deno":             {"bug":["bug"], "feature":["feat"], "question":["question"], "docs":["docs"], "dup":["duplicate"]},
+  "apache/airflow":            {"bug":["kind:bug"], "feature":["kind:feature"], "question":[], "docs":["kind:documentation"], "dup":["duplicate"]},
+  "home-assistant/core":       {"bug":["bug"], "feature":["feature-request","enhancement","new-feature"], "question":["question"], "docs":["documentation","docs-missing"], "dup":["duplicate"]},
+  "pytorch/pytorch":           {"bug":[], "feature":["feature","enhancement"], "question":[], "docs":["module: docs"], "dup":[]}
+}
