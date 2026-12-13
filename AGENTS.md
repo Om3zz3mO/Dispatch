@@ -1,0 +1,37 @@
+# Dispatch: instructions for coding agents
+
+Dispatch receives GitHub webhooks, triages issues, suggests duplicates, drafts actions for a human to approve in Slack, and investigates failed CI runs. See `docs/architecture.md` for the decisions and their costs.
+
+## Commands (run before every commit)
+
+    source .venv/bin/activate
+    bash scripts/agent/check.sh
+
+That runs `ruff check .`, `ruff format --check .`, `mypy`, `pytest` (network disabled except localhost) and the agent-file check. To fix formatting: `ruff format src tests scripts/agent`.
+
+## Layout
+
+- `src/dispatch/`: the package. `tests/`: pytest tests, no network.
+- `data/registry.yaml`: every data source, its licence and tier. `data_cards/`: one card per source.
+- `scripts/data/`: one-off collection and survey scripts. They are excluded from ruff and mypy.
+- `scripts/data/label_map.json`: the exact labels per repo for the four classes. It is the only place the class mapping lives.
+- `splits/`: ID lists and hashes. `evals/`: models.yaml, cases and reports. `notebooks/`: Kaggle training notebooks that import the package.
+- `docs/`: architecture and notes. `docs/agent-mistakes.md`: log of agent errors.
+
+## Rules
+
+1. Never commit secrets or read values from `.env`. Variable names are in `.env.example`.
+2. Never commit raw issue text, CI logs, model weights or anything under `data/` except `data/registry.yaml`. Test fixtures must be synthetic.
+3. Tests must not use the network. Model calls go through the LLM adapter and use recorded responses.
+4. Once a split or an eval case file is frozen (hash recorded in `splits/` or `evals/`), do not edit it. Make a new version instead.
+5. Do not tune on a test set. Each test set is run once, with intervals, and the sample size is reported.
+6. GitHub writes go through the GitHub App on `dispatch-sandbox` only, after human approval, and are audit-logged.
+7. Class names are bug, feature, question, documentation. The label `enhancement` maps to feature.
+8. Check `data/registry.yaml` before making claims about a dataset. Do not state a licence, count or date that is not recorded there.
+9. Add a dependency only when asked. Keep type hints on everything under `src/` and `tests/`.
+10. Small commits with a clear message. Do not rewrite history on `main`.
+11. When a command fails or you make a mistake, say so plainly and tell the user so they can add it to `docs/agent-mistakes.md`.
+
+## Status
+
+Week 1: skeleton and checks done. Webhook gateway, queue and the CI workflow are next.
