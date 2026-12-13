@@ -127,3 +127,32 @@ sources:
     licence: BSD-3-Clause
     accessed: 2026-12-13
     notes: "issues disabled (uses Trac)"
+
+  - id: sandbox_dispatch
+    kind: own
+    task: "E,C"
+    tier: 1
+    licence: own (MIT)
+    synthetic: true
+    accessed: 2026-12-13
+    notes: "Recorded webhook deliveries and seeded CI failures from dispatch-sandbox. Synthetic, not real usage."
+
+  - id: nlbse23
+    kind: dataset
+    task: "A"
+    tier: 1
+    url: https://github.com/nlbse2023/issue-report-classification
+    licence: AGPL-3.0
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    notes: "1.4M issues, 4 classes, English only, 90/10 split. Licence AGPL-3.0 is shown on the repo (a public archive, updated 2023-01-25); no separate data licence seen. Do not copy their code into this repo. If AGPL is judged a problem: trigger, move task A to Tier 2. Still to check: README download link and whether the data has a repo column."
+
+  - id: gitbugs_vscode
+    kind: dataset
+    task: "B"
+    tier: 1
+    url: https://github.com/av9ash/gitbugs
+    licence: CC-BY-4.0
+    licence_checked: 2026-12-13
+    accessed: 2026-12-13
+    notes: "VS Code subset: 32,829 reports, 9,272 duplicates, predefined splits. Repo README states CC BY 4.0 for the project; attribution required (cite Patil 2025, arXiv:2504.09651). Overlaps repo_microsoft_vscode: dedupe before splitting."
