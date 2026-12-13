@@ -243,3 +243,4 @@ __pycache__/
 
 # notebooks
 .ipynb_checkpoints/docs/tooling.md
+*.egg-info/
