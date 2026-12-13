@@ -158,7 +158,34 @@ sources:
     task: "B"
     tier: 1
     url: https://github.com/av9ash/gitbugs
+    git_commit: eadf2d6794990a1aaa26d0ae15391f29f8969301
     licence: CC-BY-4.0
     licence_checked: 2026-12-13
     accessed: 2026-12-13
     notes: "VS Code subset: 32,829 reports, 9,272 duplicates, predefined splits. Repo README states CC BY 4.0 for the project; attribution required (cite Patil 2025, arXiv:2504.09651). Overlaps repo_microsoft_vscode: dedupe before splitting."
+
+  - id: nlbse24
+    kind: dataset
+    task: "A"
+    tier: 1
+    url: https://github.com/nlbse2024/issue-report-classification
+    sha256_train_csv: 18dc42a30aa33dccadb723ad3baeb164d38bff521496f985ca2791c26b8939f5
+    sha256_test_csv: 4f7d8619d4e5adbea126e548fd8c214449288f3a93bb3bc130c54cd307af7e85
+    columns: repo, created_at, label, title, body
+    licence: unverified
+    licence_checked: null
+    accessed: 2026-12-13
+    notes: "About 3,000 issues, 5 repos (react, tensorflow, vscode, bitcoin, opencv per a participant paper; confirm), 3 classes, 50/50 split, Jan 2022 to Sep 2023. Cross-repo test for task A: vscode overlaps our training repo, report it separately. Check overlap with NLBSE'23 by title+body hash. Licence not yet read."
+
+  - id: logchunks
+    kind: dataset
+    task: "C"
+    tier: 1
+    url: https://zenodo.org/records/3632351
+    sha256_zip: fa2e3d10fc700cfe06b92b286741666a6389b46548356da9f0679c0d89be7fa8
+    md5_verified: true
+    licence: unverified
+    licence_checked: null
+    accessed: 2026-12-13
+    md5_zip: aafa45079bdae44e340f4474ca5c4340
+    notes: "797 Travis CI logs, 80 repos, 29 languages, labelled failure chunk (XML per repo). Supports evidence match only, no culprit commit. Travis-era format; alignment with GitHub Actions logs may be hard (Week 4 trigger). A Hugging Face mirror claims CC-BY 4.0; confirm on the Zenodo page."
