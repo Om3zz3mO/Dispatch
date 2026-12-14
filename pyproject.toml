@@ -31,6 +31,7 @@ dev = [
   "pip-audit",
   "pyyaml",
   "types-PyYAML",
+  "httpx2",
 ]
 
 [tool.setuptools.packages.find]
@@ -53,5 +54,5 @@ strict = true
 files = ["src", "tests"]
 
 [tool.pytest.ini_options]
-addopts = "-ra --disable-socket --allow-hosts=127.0.0.1,::1"
+addopts = "-ra --disable-socket --allow-hosts=127.0.0.1,::1 --allow-unix-socket"
 testpaths = ["tests"]

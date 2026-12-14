@@ -3,9 +3,11 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from alembic import command
 from alembic.config import Config
-from sqlalchemy import create_engine, text
+from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.engine import make_url
+from sqlalchemy.orm import Session
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_URL = os.environ.get(
@@ -34,3 +36,19 @@ def alembic_config(database_url: str) -> Config:
     cfg.set_main_option("script_location", str(ROOT / "migrations"))
     cfg.set_main_option("sqlalchemy.url", database_url)
     return cfg
+
+
+@pytest.fixture
+def engine(database_url: str, alembic_config: Config) -> Iterator[Engine]:
+    command.upgrade(alembic_config, "head")
+    eng = create_engine(database_url)
+    with eng.begin() as conn:
+        conn.execute(text("truncate audit_log, jobs, deliveries restart identity cascade"))
+    yield eng
+    eng.dispose()
+
+
+@pytest.fixture
+def session(engine: Engine) -> Iterator[Session]:
+    with Session(engine, expire_on_commit=False) as s:
+        yield s

@@ -1,0 +1,11 @@
+{
+  "action": "opened",
+  "issue": {
+    "number": 1,
+    "title": "Synthetic issue for replay",
+    "body": "Synthetic body. No real user text.",
+    "labels": []
+  },
+  "repository": {"full_name": "Om3zz3mO/dispatch-sandbox"},
+  "sender": {"login": "example"}
+}
