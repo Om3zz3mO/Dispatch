@@ -1,4 +1,4 @@
-| 2026-12-14 | Claude (chat) | Wrote `reply(status, **content)` and called it with `status=` as a keyword: duplicate argument, every request would have been a 500 | mypy, before the tests ran | Run `scripts/agent/check.sh` before trusting generated code; helper functions with `**kwargs` take positional-only parameters |
-
-the reply(status, **content) call that would have failed on every request, caught by mypy;
-the empty webhook secret that the gateway would have accepted, caught while reviewing the setup steps and not by any test, which is why the test was added afterwards.
+| 2026-12-14 | Claude (chat) | Wrote the gateway to refuse a missing webhook secret but accept an empty one (`DISPATCH_WEBHOOK_SECRET=` as in `.env.example`), so anyone could forge a valid signature | Noticed while writing fresh-clone setup steps; no test covered it | Wrote the test first (failed with 202 instead of 503), then fixed it. A missing secret and an empty secret are the same failure |
+| 2026-12-14 | Claude (chat) | Left pydantic's error output echoing input values, so a settings error printed the start and end of the real webhook secret | Seen in pasted terminal output | Set `hide_input_in_errors`, rotated the secret, checked that errors no longer contain it |
+| 2026-12-14 | Claude (chat) | Said GitBugs VS Code had predefined train/test splits and about 9k positives, from the paper and README, without opening the files | Inspecting the files: no split files, and only 371 pairs had text on both ends | Check a dataset's real files before planning around its description |
+| 2026-12-14 | Claude (chat) | Blamed CRLF line endings for a ruff format failure | `grep -c` showed 0 carriage returns | Run the check that distinguishes the causes before proposing a fix |
