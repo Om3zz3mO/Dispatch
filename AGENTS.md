@@ -29,7 +29,7 @@ That runs `ruff check .`, `ruff format --check .`, `mypy`, `pytest` (network dis
 7. Class names are bug, feature, question, documentation. The label `enhancement` maps to feature.
 8. Check `data/registry.yaml` before making claims about a dataset. Do not state a licence, count or date that is not recorded there.
 9. Add a dependency only when asked. Keep type hints on everything under `src/` and `tests/`.
-10. Small commits with a clear message. Do not rewrite history on `main`.
+10. Small commits. The message says what was added or changed, with no week or step prefixes. Do not rewrite history on `main`.
 11. When a command fails or you make a mistake, say so plainly and tell the user so they can add it to `docs/agent-mistakes.md`.
 
 ## Status
