@@ -25,9 +25,10 @@ def get_session() -> Iterator[Session]:
 
 
 def webhook_secret(settings: Annotated[Settings, Depends(get_settings)]) -> bytes:
-    if settings.webhook_secret is None:
+    secret = "" if settings.webhook_secret is None else settings.webhook_secret.get_secret_value()
+    if not secret:
         raise HTTPException(status_code=503, detail="webhook secret not configured")
-    return settings.webhook_secret.get_secret_value().encode()
+    return secret.encode()
 
 
 def wants(event: str, payload: dict[str, Any]) -> bool:

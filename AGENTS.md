@@ -9,6 +9,18 @@ Dispatch receives GitHub webhooks, triages issues, suggests duplicates, drafts a
 
 That runs `ruff check .`, `ruff format --check .`, `mypy`, `pytest` (network disabled except localhost) and the agent-file check. To fix formatting: `ruff format src tests scripts/agent`.
 
+## Setup (fresh clone)
+
+    python3 -m venv .venv && source .venv/bin/activate
+    pip install -e ".[dev]"
+    cp .env.example .env
+    docker compose up -d --wait
+    bash scripts/agent/check.sh
+
+- Tests need the Postgres container. If many tests error, start it (`docker compose up -d --wait`); that is not a code bug. Tests create their own `dispatch_test` database and run the migrations themselves.
+- To run the gateway: `alembic upgrade head`, then `uvicorn dispatch.gateway:app --port 8000`. Replay a payload with `python scripts/replay.py tests/fixtures/issues_opened.json`.
+- `DISPATCH_WEBHOOK_SECRET` comes from a Codespaces secret or `.env` (`openssl rand -hex 32`). An empty or missing secret makes the gateway refuse everything. Never print it, paste it or commit it.
+
 ## Layout
 
 - `src/dispatch/`: the package. `tests/`: pytest tests, no network.
@@ -34,4 +46,4 @@ That runs `ruff check .`, `ruff format --check .`, `mypy`, `pytest` (network dis
 
 ## Status
 
-Week 1: skeleton and checks done. Webhook gateway, queue and the CI workflow are next.
+Done: project skeleton, CI, Postgres queue, signed webhook gateway, replay script. Next: data collection, splits and baselines.

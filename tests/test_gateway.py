@@ -121,3 +121,15 @@ def test_gateway_refuses_when_no_secret_is_configured(session: Session) -> None:
         assert stored(session) == (0, 0)
     finally:
         gateway.app.dependency_overrides.clear()
+
+
+def test_gateway_refuses_an_empty_secret(session: Session) -> None:
+    client = make_client(session, SecretStr(""))
+    try:
+        body = json.dumps(ISSUE).encode()
+        sig = "sha256=" + hmac.new(b"", body, hashlib.sha256).hexdigest()
+        h = {"X-GitHub-Event": "issues", "X-GitHub-Delivery": "d-1", "X-Hub-Signature-256": sig}
+        assert client.post("/webhooks/github", content=body, headers=h).status_code == 503
+        assert stored(session) == (0, 0)
+    finally:
+        gateway.app.dependency_overrides.clear()
