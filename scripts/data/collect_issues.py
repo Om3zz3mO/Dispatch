@@ -43,6 +43,12 @@ NATIVE = (
 )
 
 
+COUNT = (
+    "query($q: String!) { rateLimit { remaining resetAt } "
+    "search(query: $q, type: ISSUE, first: 1) { issueCount } }"
+)
+
+
 def call(query: str, **variables: str | None) -> dict[str, Any]:
     cmd = ["gh", "api", "graphql", "-f", f"query={query}"]
     for key, value in variables.items():
@@ -143,22 +149,41 @@ def fetch_numbers(store: Store, repo: str, numbers: list[int], source: str) -> N
         print(f"  {source}: fetched {min(i + 20, len(todo))}/{len(todo)}", flush=True)
 
 
-def phase_dup_labels(store: Store, repo: str, since: date, today: date) -> None:
+def phase_dup_labels(
+    store: Store, repo: str, since: date, today: date, cap: int, rng: random.Random
+) -> None:
     labels = MAP[repo]["dup"]
     if not labels:
         return
-    for window in C.month_windows(since, today):
-        key = f"dup:{window[0]:%Y-%m}"
+    windows = C.month_windows(since, today)
+    yms = [f"{w[0]:%Y-%m}" for w in windows]
+    quotas: dict[str, int] = {}
+    if cap:
+        counts = store.state.setdefault("dup_counts", {})
+        for w, ym in zip(windows, yms, strict=True):
+            if ym not in counts:
+                query = C.search_query(repo, w, labels=labels)
+                counts[ym] = call(COUNT, q=query)["data"]["search"]["issueCount"]
+        store.save()
+        quotas = dict(zip(yms, C.allocate([counts[y] for y in yms], cap), strict=True))
+        print(f"dup cap {cap}: {sum(counts.values())} labelled, keeping about {sum(quotas.values())}", flush=True)
+    for window, ym in zip(windows, yms, strict=True):
+        key = f"dup:{ym}:{cap}" if cap else f"dup:{ym}"
         if key in store.done:
             continue
-        nodes, total = fetch_search(C.search_query(repo, window, labels=labels), 1000)
-        if total > 1000:
+        if cap and quotas[ym] == 0:
+            store.done.add(key)
+            continue
+        want = quotas[ym] if cap else 1000
+        nodes, total = fetch_search(C.search_query(repo, window, labels=labels), max(want, 100))
+        if not cap and total > 1000:
             print(f"  WARNING {key}: {total} results, only 1000 reachable", flush=True)
-        for n in nodes:
+        chosen = rng.sample(nodes, min(want, len(nodes))) if cap else nodes
+        for n in chosen:
             store.add(C.parse_issue(n, repo, "dup_label"))
         store.done.add(key)
         store.tick()
-        print(f"dup {window[0]:%Y-%m} found={len(nodes)} records={len(store.records)}", flush=True)
+        print(f"dup {ym} kept={len(chosen)}/{total} records={len(store.records)}", flush=True)
 
 
 def phase_native(store: Store, repo: str, since: date) -> None:
@@ -254,6 +279,7 @@ def main() -> int:
     ap.add_argument("--topup", type=int, default=1500)
     ap.add_argument("--since", default=None, help="YYYY-MM; default: the month the repo was created")
     ap.add_argument("--native-scan", action="store_true")
+    ap.add_argument("--dup-cap", type=int, default=0, help="keep about N duplicate-labelled issues, spread by month")
     ap.add_argument("--summary-only", action="store_true")
     args = ap.parse_args()
     if args.repo not in MAP:
@@ -277,7 +303,7 @@ def main() -> int:
                 store.done = {k for k in store.done if k.startswith("dup:")}
             store.state["params"] = params
             rng = random.Random(7)
-            phase_dup_labels(store, args.repo, since, today)
+            phase_dup_labels(store, args.repo, since, today, args.dup_cap, rng)
             if args.native_scan:
                 phase_native(store, args.repo, since)
             phase_sample(store, args.repo, since, today, args.sample, rng)

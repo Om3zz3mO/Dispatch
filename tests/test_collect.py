@@ -116,3 +116,40 @@ def test_seconds_until() -> None:
     now = datetime(2026, 12, 14, 14, 59, 30, tzinfo=UTC)
     assert c.seconds_until("2026-12-14T15:00:00Z", now) == 30
     assert c.seconds_until("2026-12-14T14:00:00Z", now) == 0
+
+
+def test_other_reference_styles() -> None:
+    cases = {
+        "duplicate gh-1683": 1683,
+        "Closing as a duplicate of gh-6555, which has more discussion.": 6555,
+        "#641 closing as duplicate": 641,
+        "Closing in favor of more recent #6581.": 6581,
+        "closed in favour of #77": 77,
+    }
+    for text, number in cases.items():
+        assert c.find_duplicate_target([text], 9, REPO) == number, text
+
+
+def test_not_every_reference_is_a_duplicate() -> None:
+    texts = [
+        "Caused by #8442, which has a few more comments",
+        "I'm in favor of #5",
+        "https://github.com/scipy/scipy/issues/3882, closing as a duplicate.",
+    ]
+    for text in texts:
+        assert c.find_duplicate_target([text], 9, REPO) is None, text
+
+
+def test_allocate() -> None:
+    assert c.allocate([0, 10, 90], 20) == [0, 2, 18]
+    assert c.allocate([1, 1, 998], 10) == [1, 1, 10]
+    assert c.allocate([3, 4], 100) == [3, 4]
+
+
+def test_questions_and_own_duplicates_are_not_targets() -> None:
+    texts = [
+        "So this is a duplicate of #4197? Can you confirm that this is a crash in np.dot?",
+        "Sorry couldn't find this issue and opened a duplicate issue in #13258",
+    ]
+    for text in texts:
+        assert c.find_duplicate_target([text], 9, REPO) is None, text

@@ -12,7 +12,7 @@ That runs `ruff check .`, `ruff format --check .`, `mypy`, `pytest` (network dis
 ## Setup (fresh clone)
 
     python3 -m venv .venv && source .venv/bin/activate
-    pip install -e ".[dev]"
+    pip install -e ".[dev,data]"
     cp .env.example .env
     docker compose up -d --wait
     bash scripts/agent/check.sh
