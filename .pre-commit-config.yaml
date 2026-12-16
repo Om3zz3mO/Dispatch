@@ -3,17 +3,17 @@ repos:
     hooks:
       - id: ruff-check
         name: ruff check
-        entry: ruff check --force-exclude
+        entry: .venv/bin/ruff check --force-exclude
         language: system
         types: [python]
       - id: ruff-format
         name: ruff format --check
-        entry: ruff format --check --force-exclude
+        entry: .venv/bin/ruff format --check --force-exclude
         language: system
         types: [python]
       - id: agent-files
         name: agent files
-        entry: python scripts/agent/check_agent_files.py
+        entry: .venv/bin/python scripts/agent/check_agent_files.py
         language: system
         pass_filenames: false
         files: ^(AGENTS\.md|CLAUDE\.md|\.gemini/)
