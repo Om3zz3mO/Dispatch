@@ -47,3 +47,9 @@ That runs `ruff check .`, `ruff format --check .`, `mypy`, `pytest` (network dis
 ## Status
 
 Done: project skeleton, CI, Postgres queue, signed webhook gateway, replay script. Next: data collection, splits and baselines.
+
+### Windows notes
+
+- Use Git Bash. Run tools as `python -m <tool>`, because some PCs block generated `.exe` launchers.
+- If Windows Application Control blocks compiled packages: `python -m pip install --no-binary mypy --force-reinstall mypy`; `python -m pip uninstall -y psycopg-binary`; set `DISABLE_SQLALCHEMY_CEXT_RUNTIME=1`; put PostgreSQL's `bin` folder (it holds `libpq.dll`) on PATH.
+- Install PostgreSQL 16 natively and create the role: `CREATE ROLE dispatch LOGIN CREATEDB PASSWORD 'dispatch_dev_only'; CREATE DATABASE dispatch OWNER dispatch;`
