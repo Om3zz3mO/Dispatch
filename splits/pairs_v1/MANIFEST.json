@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "test": 1375,
+    "train": 4068,
+    "val": 399
+  },
+  "files": {
+    "corpus.jsonl": "223320fcf618fb614733ca524e05fc6fbef2b19c846943886712cc8140ddbc12",
+    "test.jsonl": "51a01885226385ab0dedbc61d9f02a9ec66e222bb8fcd068debbfcc2a23e0f15",
+    "train.jsonl": "fbbd7097e8a4531c0070c358ecec026ab3f46c657494db8d62ce897642152a79",
+    "umbrella_clusters.jsonl": "824f18ddfb667809e9132fd665766fb26a38ac08d2259bbeec48a04aa92a9d0d",
+    "val.jsonl": "ae053b784b32d11d9cefe6e81d08a153358106a816a355aea8ad23261c5e8460"
+  },
+  "frozen_on": "2026-12-18",
+  "git_commit": "6657316325000532216b0946fb5a4c986a9e4fa8",
+  "inputs": {
+    "data/pairs/clusters.jsonl": "13311658e13c999ff5f1df5be446ec77b8e928b9ef595ef5e44cf76eaef93ee1",
+    "data/pairs/edges.jsonl": "53bffa7d4a3eb2de28828a108e692e498a3fbc6554597a31cd405708f060486d",
+    "data/raw/github/apache__airflow.jsonl": "0d79a961271d0eef2a1a6927012ca6a3e0c52dd7139e291260bdcbe18394f47e",
+    "data/raw/github/denoland__deno.jsonl": "e4609c26e33dfa97ec5274def17a1f78481a13b11729fdaf50920cd1c600fe10",
+    "data/raw/github/home-assistant__core.jsonl": "713d85dd6d65a7cbcced0d6e1e208691490d71f0db71df1c97b4d87b92ec5afb",
+    "data/raw/github/kubernetes__kubernetes.jsonl": "4f13cb9fe26078501e6316f830de6b9a7725ebf1d47d194a459110e60ebdf61b",
+    "data/raw/github/microsoft__vscode.jsonl": "fb3a692e70db539d096e328c20b10dc7f654c6e6bd4840305a3054135c4ab78b",
+    "data/raw/github/nodejs__node.jsonl": "b483a395c4248572a434e5329988535da281c3ea3b4e5b4f7abe58d218a7dbf0",
+    "data/raw/github/numpy__numpy.jsonl": "a2ed45236d3aa8321b4a25bb0bedd46a532b86148defd7ac92e39105bd0bd1c0",
+    "data/raw/github/pandas-dev__pandas.jsonl": "d8b4054f4b66ed94099259a9724bc6301659a504baa9c85be9c742930cec5eb1",
+    "data/raw/github/pytorch__pytorch.jsonl": "714b18f44e624bb7934ee7f7901cb18c3ee3487931575a96f716f6c07dac6475",
+    "data/raw/github/scikit-learn__scikit-learn.jsonl": "0a0738041fd2a08ce31d9b2a60a426095db6855dc2089487b46e2b3eecf3d4e8"
+  },
+  "params": {
+    "cap": 5,
+    "max_cluster": 20,
+    "seed": 5,
+    "test_start": "2025-04-01",
+    "val_start": "2024-07-01"
+  },
+  "stats": {
+    "cap": 146,
+    "edges": 6600,
+    "kept": 5842,
+    "umbrella": 503,
+    "window": 109
+  },
+  "version": "pairs_v1"
+}
