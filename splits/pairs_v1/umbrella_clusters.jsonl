@@ -1,0 +1,7 @@
+{"cluster": "home-assistant/core#126169", "latest": "2026-05-16", "repo": "home-assistant/core", "size": 132}
+{"cluster": "home-assistant/core#138518", "latest": "2025-03-31", "repo": "home-assistant/core", "size": 40}
+{"cluster": "microsoft/vscode#248000", "latest": "2026-08-31", "repo": "microsoft/vscode", "size": 27}
+{"cluster": "microsoft/vscode#57803", "latest": "2020-03-11", "repo": "microsoft/vscode", "size": 25}
+{"cluster": "nodejs/node#47644", "latest": "2023-08-03", "repo": "nodejs/node", "size": 29}
+{"cluster": "pytorch/pytorch#194548", "latest": "2026-12-05", "repo": "pytorch/pytorch", "size": 24}
+{"cluster": "pytorch/pytorch#50037", "latest": "2026-12-14", "repo": "pytorch/pytorch", "size": 233}

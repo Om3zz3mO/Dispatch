@@ -245,3 +245,5 @@ __pycache__/
 .ipynb_checkpoints/docs/tooling.md
 *.egg-info/
 docs/tooling.md
+
+!splits/**/*.jsonl
