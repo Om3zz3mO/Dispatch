@@ -247,3 +247,5 @@ __pycache__/
 docs/tooling.md
 
 !splits/**/*.jsonl
+
+!evals/audits/*.jsonl
