@@ -1,5 +1,6 @@
 """Pure helpers: collected issues -> duplicate edges, clusters and time splits."""
 
+import random
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
@@ -87,3 +88,47 @@ def split_of(created: str, val_start: str, test_start: str) -> str:
     if day < val_start:
         return "train"
     return "val" if day < test_start else "test"
+
+
+def select_edges(
+    edges: Sequence[Mapping[str, Any]],
+    clusters_: Sequence[Mapping[str, Any]],
+    *,
+    val_start: str,
+    test_start: str,
+    cap: int,
+    max_cluster: int,
+    seed: int,
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """Window rule, umbrella-cluster exclusion and a per-cluster cap. Deterministic.
+
+    Window rule: an edge counts only if its later report was created inside the window of
+    the split its cluster belongs to, so old edges of a test cluster are used nowhere.
+    """
+    cluster_of: dict[Node, Mapping[str, Any]] = {}
+    for c in clusters_:
+        for m in c["members"]:
+            cluster_of[(c["repo"], m)] = c
+    start = {"train": "0000-00-00", "val": val_start, "test": test_start}
+    stats = {"edges": len(edges), "umbrella": 0, "window": 0, "cap": 0, "kept": 0}
+    by_cluster: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for e in sorted(edges, key=lambda e: (e["repo"], e["query"], e["original"])):
+        c = cluster_of[(e["repo"], e["query"])]
+        if len(c["members"]) >= max_cluster:
+            stats["umbrella"] += 1
+            continue
+        split = split_of(c["latest"], val_start, test_start)
+        if e["query_created"][:10] < start[split]:
+            stats["window"] += 1
+            continue
+        by_cluster[c["id"]].append({**e, "split": split, "cluster": c["id"]})
+    rng = random.Random(seed)  # noqa: S311 - seeded on purpose, reproducible sampling
+    kept: list[dict[str, Any]] = []
+    for cid in sorted(by_cluster):
+        items = by_cluster[cid]
+        rng.shuffle(items)
+        stats["cap"] += max(0, len(items) - cap)
+        kept += items[:cap]
+    kept.sort(key=lambda e: (e["repo"], e["query"], e["original"]))
+    stats["kept"] = len(kept)
+    return kept, stats

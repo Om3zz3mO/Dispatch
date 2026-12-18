@@ -17,3 +17,9 @@ repos:
         language: system
         pass_filenames: false
         files: ^(AGENTS\.md|CLAUDE\.md|\.gemini/)
+      - id: protect-frozen
+        name: frozen splits unchanged
+        entry: python scripts/agent/protect_frozen.py
+        language: system
+        pass_filenames: false
+        always_run: true

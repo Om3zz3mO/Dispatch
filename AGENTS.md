@@ -35,7 +35,7 @@ That runs `ruff check .`, `ruff format --check .`, `mypy`, `pytest` (network dis
 1. Never commit secrets or read values from `.env`. Variable names are in `.env.example`.
 2. Never commit raw issue text, CI logs, model weights or anything under `data/` except `data/registry.yaml`. Test fixtures must be synthetic.
 3. Tests must not use the network. Model calls go through the LLM adapter and use recorded responses.
-4. Once a split or an eval case file is frozen (hash recorded in `splits/` or `evals/`), do not edit it. Make a new version instead.
+4. Once a split or an eval case file is frozen (hash recorded in `splits/` or `evals/`), do not edit it; make a new version folder instead. A pre-commit hook and tests/test_frozen_splits.py enforce this for `splits/`.
 5. Do not tune on a test set. Each test set is run once, with intervals, and the sample size is reported.
 6. GitHub writes go through the GitHub App on `dispatch-sandbox` only, after human approval, and are audit-logged.
 7. Class names are bug, feature, question, documentation. The label `enhancement` maps to feature.
