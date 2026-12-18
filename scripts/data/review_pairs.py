@@ -3,6 +3,7 @@
 
 import collections
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -12,7 +13,8 @@ from dispatch import collect as C
 RAW = Path("data/raw/github")
 EDGES = Path("data/pairs/edges.jsonl")
 DIR = Path("data/review")
-SET, VERDICTS = DIR / "set.jsonl", DIR / "verdicts.jsonl"
+PREFIX = os.environ.get("REVIEW_PREFIX", "")
+SET, VERDICTS = DIR / f"{PREFIX}set.jsonl", DIR / f"{PREFIX}verdicts.jsonl"
 KINDS = ["native", "label+comment", "comment_only"]
 
 

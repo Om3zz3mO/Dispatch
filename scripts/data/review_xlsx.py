@@ -6,6 +6,7 @@ Usage: review_xlsx.py export [--force] | import
 
 import collections
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -14,7 +15,10 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
 DIR = Path("data/review")
-SET, VERDICTS, XLSX = DIR / "set.jsonl", DIR / "verdicts.jsonl", DIR / "review.xlsx"
+PREFIX = os.environ.get("REVIEW_PREFIX", "")
+SET = DIR / f"{PREFIX}set.jsonl"
+VERDICTS = DIR / f"{PREFIX}verdicts.jsonl"
+XLSX = DIR / f"{PREFIX}review.xlsx"
 VALID = {"y", "n", "r", "u"}
 COLUMNS = [
     ("id", 6), ("repo", 22), ("later #", 9), ("earlier #", 9), ("later link", 8), ("earlier link", 8),
