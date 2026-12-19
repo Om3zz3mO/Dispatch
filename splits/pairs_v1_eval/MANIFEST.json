@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "test": 1321,
+    "val": 395
+  },
+  "excluded_queries": [
+    {
+      "cluster": "home-assistant/core#132345",
+      "query": 132345,
+      "repo": "home-assistant/core"
+    },
+    {
+      "cluster": "home-assistant/core#173274",
+      "query": 173274,
+      "repo": "home-assistant/core"
+    },
+    {
+      "cluster": "nodejs/node#57817",
+      "query": 57817,
+      "repo": "nodejs/node"
+    }
+  ],
+  "files": {
+    "relevance.jsonl": "24a404e95b0608ee5e0cbe1ebbdcf257a618ad47ed23358e6abfbee9de4fd6d8"
+  },
+  "frozen_on": "2026-12-19",
+  "inputs": {
+    "data/pairs/clusters.jsonl": "13311658e13c999ff5f1df5be446ec77b8e928b9ef595ef5e44cf76eaef93ee1"
+  },
+  "source": "pairs_v1",
+  "source_manifest_sha256": "86b4c59df3ae46724837e40e4437a70aca073e676f5430d98b7dd577b9e035ed",
+  "version": "pairs_v1_eval"
+}

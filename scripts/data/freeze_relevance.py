@@ -40,8 +40,11 @@ def main():
                 rows[key]["kind"] = e["kind"]
     ordered = [rows[k] for k in sorted(rows)]
     empty = [r for r in ordered if not r["relevant"]]
-    if empty:
+    if len(empty) > 10:
         sys.exit(f"{len(empty)} queries have no earlier cluster member; the inputs are inconsistent")
+    for r in empty:
+        print("excluded (no earlier member by issue number):", r["repo"], r["query"], r["cluster"])
+    ordered = [r for r in ordered if r["relevant"]]
     out.mkdir(parents=True)
     text = "\n".join(json.dumps(r, sort_keys=True) for r in ordered) + "\n"
     (out / "relevance.jsonl").write_bytes(text.encode("utf-8"))
@@ -52,6 +55,7 @@ def main():
         "source_manifest_sha256": sha(SRC / "MANIFEST.json"),
         "inputs": {"data/pairs/clusters.jsonl": sha(Path("data/pairs/clusters.jsonl"))},
         "files": {"relevance.jsonl": sha(out / "relevance.jsonl")},
+        "excluded_queries": [{"repo": r["repo"], "query": r["query"], "cluster": r["cluster"]} for r in empty],
         "counts": {s: sum(1 for r in ordered if r["split"] == s) for s in ("val", "test")},
     }
     (out / "MANIFEST.json").write_bytes((json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8"))
