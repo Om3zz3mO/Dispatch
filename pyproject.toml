@@ -18,6 +18,8 @@ dependencies = [
   "httpx",
   "tenacity",
   "structlog",
+  "numpy",
+  "scipy",
 ]
 
 [project.optional-dependencies]
@@ -37,6 +39,7 @@ dev = [
 data = [
   "openpyxl",
   "pandas",
+  "rank_bm25",
 ]
 
 [tool.setuptools.packages.find]
@@ -61,3 +64,7 @@ files = ["src", "tests"]
 [tool.pytest.ini_options]
 addopts = "-ra --disable-socket --allow-hosts=127.0.0.1,::1 --allow-unix-socket"
 testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "rank_bm25"]
+ignore_missing_imports = true
