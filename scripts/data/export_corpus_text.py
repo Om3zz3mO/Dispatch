@@ -28,6 +28,6 @@ OUT.mkdir(parents=True, exist_ok=True)
 with (OUT / "corpus_text.jsonl").open("w", encoding="utf-8", newline="\n") as f:
     for i, r in enumerate(corpus):
         row = {"i": i, "repo": r["repo"], "number": r["number"], "text": text[(r["repo"], r["number"])]}
-        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        f.write(json.dumps(row) + "\n")
 size = (OUT / "corpus_text.jsonl").stat().st_size / 1e6
 print(f"wrote {len(corpus)} issues to {OUT / 'corpus_text.jsonl'} ({size:.0f} MB)")

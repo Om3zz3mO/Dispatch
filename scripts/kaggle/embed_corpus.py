@@ -22,7 +22,8 @@ import sentence_transformers  # noqa: E402
 import torch  # noqa: E402
 from sentence_transformers import SentenceTransformer  # noqa: E402
 
-rows = [json.loads(x) for x in Path(a.text).read_text(encoding="utf-8").splitlines() if x]
+with open(a.text, encoding="utf-8") as f:  # iterate lines: splitlines() also splits on U+2028 and U+0085
+    rows = [json.loads(line) for line in f if line.strip()]
 for idx, r in enumerate(rows):
     assert r["i"] == idx, f"row {idx} is out of order"
 texts = [r["text"] for r in rows]
