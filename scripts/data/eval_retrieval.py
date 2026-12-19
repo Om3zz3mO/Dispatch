@@ -43,8 +43,20 @@ def main():
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--boot", type=int, default=1000)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--embeddings", action="append", default=[], help="folder with embeddings.npy and meta.json; repeatable")
     a = ap.parse_args()
-    methods = a.methods.split(",")
+    methods = [m for m in a.methods.split(",") if m]
+    dense = {}
+    corpus_hash = sha(SRC / "corpus.jsonl")
+    for folder in a.embeddings:
+        d = Path(folder)
+        meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+        if meta["corpus_sha256"] != corpus_hash:
+            sys.exit(f"{d}: embeddings were made for a different corpus file")
+        vec = np.load(d / "embeddings.npy").astype(np.float32)
+        vec /= np.linalg.norm(vec, axis=1, keepdims=True).clip(1e-9)
+        dense[f"dense:{d.name}"] = {"vec": vec, "meta": meta, "sha256": sha(d / "embeddings.npy")}
+        methods.append(f"dense:{d.name}")
     report = REPORTS / f"b_{a.split}.json"
     if a.split == "test" and report.exists() and not a.force:
         sys.exit(f"{report} exists: the test split is evaluated once. --force overrides and is recorded.")
@@ -53,6 +65,10 @@ def main():
     corpus = read(SRC / "corpus.jsonl")
     queries = [r for r in read(REL) if r["split"] == a.split]
     need = {(r["repo"], r["number"]) for r in corpus}
+    row_of = {(r["repo"], r["number"]): i for i, r in enumerate(corpus)}
+    for name, item in dense.items():
+        if item["vec"].shape[0] != len(corpus):
+            sys.exit(f"{name}: {item['vec'].shape[0]} vectors for {len(corpus)} corpus issues")
     text = {}
     for path in sorted(RAW.glob("*.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -84,6 +100,9 @@ def main():
         if "bm25" in methods:
             w = index.bm25_docs(counts, lengths)
             scores["bm25"] = (counts[rows] @ w.T).toarray()
+        for name, item in dense.items():
+            e = item["vec"][[row_of[(repo, d["number"])] for d in docs]]
+            scores[name] = e[rows] @ e.T
         for q in qs:
             missing += len(set(q["relevant"]) - set(pos))
         for m, s in scores.items():
@@ -125,7 +144,8 @@ def main():
     out = {"split": a.split, "k": a.k, "methods": methods, "git_commit": commit, "forced": bool(a.force),
            "idf_fitted_before": fit_before, "text": f"title + first {R.MAX_BODY_CHARS} chars of body",
            "inputs": {"pairs_v1_manifest": sha(SRC / "MANIFEST.json"), "relevance": sha(REL)},
-           "queries": len(queries), "summary": summary}
+           "queries": len(queries), "summary": summary,
+           "embeddings": {n: {"meta": i["meta"], "sha256": i["sha256"]} for n, i in dense.items()}}
     report.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"\nwrote {report}")
 

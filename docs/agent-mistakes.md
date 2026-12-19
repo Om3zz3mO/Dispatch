@@ -5,3 +5,8 @@
 | 2026-12-14 | Claude (chat) | Resume keys in the collector named only the window, not the settings behind it, so a small smoke run marked deno's last four sample windows and the 2026 top-up as done | Reading the full run's progress: deno stopped at 2026-08 while numpy ran to 2026-12 | Collector now stores its settings and redoes sample and top-up windows when they change; a smoke run should use a separate output folder |
 
 | 2026-12-14 | Claude (chat) | Said the stale resume keys would cost deno about 190 issues; the data shows deno had only 28 closed issues in those months | The smoke run's own counts (15, 9, 3, 1 per month) | State size estimates only from numbers already seen, and note that sampling closed issues thins the newest months |
+
+
+| 2026-12-16 | Claude (chat) | Froze the splits with a script that wrote .jsonl files, without checking that .gitignore ignores *.jsonl; the commit contained only MANIFEST.json, so the hash test passes locally and fails in CI | `git commit` output: "1 file changed" instead of 6, and `git add` refusing the file | Check `git status` lists every expected file before committing generated artifacts, and add ignore exceptions together with the script that writes them |
+
+| 2026-12-18 | Claude (chat) | Wrote the relevance freeze assuming every query has an earlier cluster member by issue number; 3 of 1,716 queries did not (creation time and issue number disagree for some transferred or imported issues) | The freeze aborted with "3 queries have no earlier cluster member" | Excluded the 3, recorded them in the manifest, capped the allowed number at 10; check ordering assumptions against the data before freezing |
