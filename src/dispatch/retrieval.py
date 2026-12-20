@@ -126,3 +126,47 @@ def cluster_bootstrap(
         float(np.percentile(means, 2.5)),
         float(np.percentile(means, 97.5)),
     )
+
+
+def rrf_scores(rankings: Sequence[Any], k: int = 60) -> tuple[Any, Any]:
+    """Reciprocal rank fusion of rankings over the same candidates.
+
+    Each ranking lists issue numbers best first. Returns the numbers in ascending order and
+    their fused scores.
+    """
+    base = np.sort(np.asarray(rankings[0]))
+    total = np.zeros(len(base))
+    for ranked in rankings:
+        total += 1.0 / (k + np.argsort(np.asarray(ranked)) + 1)
+    return base, total
+
+
+def macro_bootstrap(
+    values: Sequence[float],
+    repos: Sequence[str],
+    clusters: Sequence[str],
+    n_boot: int = 1000,
+    seed: int = 0,
+) -> tuple[float, float, float]:
+    """Mean over repos of the per-repo mean, with clusters resampled inside each repo."""
+    rng = np.random.default_rng(seed)
+    points: list[float] = []
+    boots: list[Any] = []
+    for repo in sorted(set(repos)):
+        v = [x for x, r in zip(values, repos, strict=True) if r == repo]
+        c = [x for x, r in zip(clusters, repos, strict=True) if r == repo]
+        names = sorted(set(c))
+        pos = {n: i for i, n in enumerate(names)}
+        sums, cnts = np.zeros(len(names)), np.zeros(len(names))
+        for x, key in zip(v, c, strict=True):
+            sums[pos[key]] += x
+            cnts[pos[key]] += 1
+        idx = rng.integers(0, len(names), size=(n_boot, len(names)))
+        points.append(float(sums.sum() / cnts.sum()))
+        boots.append(sums[idx].sum(axis=1) / cnts[idx].sum(axis=1))
+    means = np.mean(boots, axis=0)
+    return (
+        float(np.mean(points)),
+        float(np.percentile(means, 2.5)),
+        float(np.percentile(means, 97.5)),
+    )

@@ -78,3 +78,23 @@ def test_terms_unseen_in_the_fit_set_still_match() -> None:
     assert "zyxwv" in index.vocab and index.df[index.vocab["zyxwv"]] == 0
     x = index.tfidf(index.counts(later))
     assert (x @ x[0].T).toarray()[1, 0] > 0.3  # the new term links the two later documents
+
+
+def test_rrf_prefers_items_ranked_high_by_both() -> None:
+    a = np.array([5, 3, 9, 1])  # best first
+    b = np.array([3, 5, 1, 9])
+    base, total = r.rrf_scores([a, b])
+    assert list(base) == [1, 3, 5, 9]
+    best = base[np.lexsort((-base, -total))]
+    assert set(best[:2]) == {3, 5}
+    only_a = r.rrf_scores([a])[1]
+    assert only_a[list(base).index(5)] > only_a[list(base).index(9)]
+
+
+def test_macro_bootstrap_weights_repos_equally() -> None:
+    values = [1.0] * 10 + [0.0] * 2
+    repos = ["big"] * 10 + ["small"] * 2
+    clusters = [f"b{i}" for i in range(10)] + ["s0", "s1"]
+    mean, lo, hi = r.macro_bootstrap(values, repos, clusters, n_boot=300, seed=2)
+    assert mean == pytest.approx(0.5) and lo <= mean <= hi
+    assert r.macro_bootstrap(values, repos, clusters, n_boot=300, seed=2) == (mean, lo, hi)

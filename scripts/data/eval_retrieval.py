@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--boot", type=int, default=1000)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--hybrid", action="append", default=[], help="reciprocal rank fusion, e.g. bm25+dense:minilm_l6")
     ap.add_argument("--embeddings", action="append", default=[], help="folder with embeddings.npy and meta.json; repeatable")
     a = ap.parse_args()
     methods = [m for m in a.methods.split(",") if m]
@@ -62,6 +63,11 @@ def main():
         sys.exit(f"{report} exists: the test split is evaluated once. --force overrides and is recorded.")
     params = json.loads((SRC / "MANIFEST.json").read_text(encoding="utf-8"))["params"]
     fit_before = params["val_start"]
+    for spec in a.hybrid:
+        for part in spec.split("+"):
+            if part not in methods:
+                sys.exit(f"--hybrid {spec}: {part} is not one of the methods {methods}")
+        methods.append(f"hybrid({spec})")
     corpus = read(SRC / "corpus.jsonl")
     queries = [r for r in read(REL) if r["split"] == a.split]
     need = {(r["repo"], r["number"]) for r in corpus}
@@ -109,7 +115,16 @@ def main():
             for i, q in enumerate(qs):
                 ranked = R.rank_candidates(s[i], numbers, q["query"]).tolist()
                 met = R.query_metrics(ranked, set(q["relevant"]), a.k)
-                results.append({"method": m, "repo": repo, "cluster": q["cluster"], "kind": q["kind"], **met})
+                results.append({"method": m, "repo": repo, "query": q["query"], "cluster": q["cluster"],
+                                "kind": q["kind"], **met})
+        for spec in a.hybrid:
+            for i, q in enumerate(qs):
+                lists = [R.rank_candidates(scores[part][i], numbers, q["query"]) for part in spec.split("+")]
+                base, total = R.rrf_scores(lists)
+                ranked = base[np.lexsort((-base, -total))].tolist()
+                met = R.query_metrics(ranked, set(q["relevant"]), a.k)
+                results.append({"method": f"hybrid({spec})", "repo": repo, "query": q["query"],
+                                "cluster": q["cluster"], "kind": q["kind"], **met})
         print(f"  {repo}: {len(qs)} queries, {len(docs)} candidate issues, idf fitted on {index.n}", flush=True)
     if missing:
         print(f"WARNING: {missing} relevant issues are not in the corpus")
@@ -123,9 +138,13 @@ def main():
         pooled = fmt(mrows, a.boot, 0)
         print(f"{'pooled queries':26}{len(mrows):>5}" + "".join(f"{c:>26}" for c in pooled))
         repos = sorted({r["repo"] for r in mrows})
-        macro = [np.mean([np.mean([r[x] for r in mrows if r["repo"] == repo]) for repo in repos]) for x in METRICS]
-        print(f"{'macro over repos':26}{len(repos):>5}" + "".join(f"{v:>26.3f}" for v in macro))
-        summary[m] = {"pooled": pooled, "macro": [float(v) for v in macro], "by_repo": {}, "by_kind": {}}
+        macro = []
+        for x in METRICS:
+            mean, lo, hi = R.macro_bootstrap(
+                [r[x] for r in mrows], [r["repo"] for r in mrows], [r["cluster"] for r in mrows], a.boot, 0)
+            macro.append(f"{mean:.3f} [{lo:.3f}-{hi:.3f}]")
+        print(f"{'macro over repos':26}{len(repos):>5}" + "".join(f"{v:>26}" for v in macro))
+        summary[m] = {"pooled": pooled, "macro": macro, "by_repo": {}, "by_kind": {}}
         for repo in repos:
             sub = [r for r in mrows if r["repo"] == repo]
             summary[m]["by_repo"][repo] = {"n": len(sub), "cells": fmt(sub, a.boot, 0)}
@@ -141,6 +160,8 @@ def main():
     except (OSError, subprocess.CalledProcessError):
         commit = None
     REPORTS.mkdir(parents=True, exist_ok=True)
+    per_query = "\n".join(json.dumps(r, sort_keys=True) for r in results) + "\n"
+    (REPORTS / f"b_{a.split}_queries.jsonl").write_bytes(per_query.encode("utf-8"))
     out = {"split": a.split, "k": a.k, "methods": methods, "git_commit": commit, "forced": bool(a.force),
            "idf_fitted_before": fit_before, "text": f"title + first {R.MAX_BODY_CHARS} chars of body",
            "inputs": {"pairs_v1_manifest": sha(SRC / "MANIFEST.json"), "relevance": sha(REL)},

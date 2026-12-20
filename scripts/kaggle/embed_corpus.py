@@ -35,9 +35,16 @@ emb = model.encode(texts, batch_size=a.batch, normalize_embeddings=True, show_pr
 out = Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
 np.save(out / "embeddings.npy", emb.astype(np.float16))
+try:
+    from huggingface_hub import HfApi
+
+    hub_sha = HfApi().model_info(a.model).sha
+except Exception:  # offline or rate limited: leave it out rather than fail the run
+    hub_sha = None
 meta = {
     "model": a.model,
     "revision": getattr(model[0].auto_model.config, "_commit_hash", None),
+    "hub_sha_at_run": hub_sha,
     "max_seq_length": a.max_seq,
     "rows": len(rows),
     "dim": int(emb.shape[1]),

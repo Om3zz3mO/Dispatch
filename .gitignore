@@ -249,3 +249,5 @@ docs/tooling.md
 !splits/**/*.jsonl
 
 !evals/audits/*.jsonl
+
+!evals/reports/*.jsonl
