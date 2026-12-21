@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "collected": 11731,
+    "nlbse24_test": 1500,
+    "test_clean": 132346,
+    "test_official": 142320,
+    "train": 40000,
+    "val": 4000
+  },
+  "files": {
+    "collected_keys.jsonl": "d069503434ce014bf00d71e97815095f2d157a046539f27d31ac75fa5f8ddb14",
+    "nlbse24_test_keys.jsonl": "da4e628823eeb45ccffd4cb613d276d72c3f0e1f2440371888104ed73c13bdb6",
+    "test_official_keys.jsonl": "eaa2e6803f643977a00b2466e48c621dba41eb51edcd1c1a3d1e501814bf78c0",
+    "train_keys.jsonl": "4f414715ed4a185076467932d4b4312cb6ac86e1fcddd1dd5a6e15d9f357b578",
+    "val_keys.jsonl": "5fbe5ea543452f061c84aaa8b8020d4617e8c2d61f20ca67e252248260df5fe4"
+  },
+  "frozen_on": "2026-12-21",
+  "inputs": {
+    "data/external/nlbse24/issues_test.csv": "4f7d8619d4e5adbea126e548fd8c214449288f3a93bb3bc130c54cd307af7e85",
+    "data/raw/github/apache__airflow.jsonl": "0d79a961271d0eef2a1a6927012ca6a3e0c52dd7139e291260bdcbe18394f47e",
+    "data/raw/github/denoland__deno.jsonl": "e4609c26e33dfa97ec5274def17a1f78481a13b11729fdaf50920cd1c600fe10",
+    "data/raw/github/home-assistant__core.jsonl": "713d85dd6d65a7cbcced0d6e1e208691490d71f0db71df1c97b4d87b92ec5afb",
+    "data/raw/github/kubernetes__kubernetes.jsonl": "4f13cb9fe26078501e6316f830de6b9a7725ebf1d47d194a459110e60ebdf61b",
+    "data/raw/github/microsoft__vscode.jsonl": "fb3a692e70db539d096e328c20b10dc7f654c6e6bd4840305a3054135c4ab78b",
+    "data/raw/github/nodejs__node.jsonl": "b483a395c4248572a434e5329988535da281c3ea3b4e5b4f7abe58d218a7dbf0",
+    "data/raw/github/numpy__numpy.jsonl": "a2ed45236d3aa8321b4a25bb0bedd46a532b86148defd7ac92e39105bd0bd1c0",
+    "data/raw/github/pandas-dev__pandas.jsonl": "d8b4054f4b66ed94099259a9724bc6301659a504baa9c85be9c742930cec5eb1",
+    "data/raw/github/pytorch__pytorch.jsonl": "714b18f44e624bb7934ee7f7901cb18c3ee3487931575a96f716f6c07dac6475",
+    "data/raw/github/scikit-learn__scikit-learn.jsonl": "0a0738041fd2a08ce31d9b2a60a426095db6855dc2089487b46e2b3eecf3d4e8",
+    "data/raw/nlbse23/nlbse23-issue-classification-test.csv": "97baf4adbb5ed834aebf0fd2cb5ac565f98eda68e54b1125ab635d9d225b68a4",
+    "data/raw/nlbse23/nlbse23-issue-classification-train.csv": "1a914b8c737e6067c452f56aec6e03a87b347159ba797cf677db17a2eb75ee24",
+    "scripts/data/label_map.json": "9be7ad9be58e9f0fc00411ef606ad83223c304180eadee79b6d8720e35b2bdf7"
+  },
+  "params": {
+    "fresh_from": "2023-01-01",
+    "per_class": 10000,
+    "seed": 11,
+    "text_clip_chars": 4000,
+    "unseen_repos": [
+      "apache/airflow",
+      "numpy/numpy"
+    ],
+    "val": 4000
+  },
+  "version": "task_a_v1"
+}
