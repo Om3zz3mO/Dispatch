@@ -3,6 +3,7 @@
 
 import collections
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -10,7 +11,10 @@ from pathlib import Path
 CLASSES = ["bug", "feature", "question", "documentation"]
 CLEAN = Path("data/clean/task_a")
 DIR = Path("data/review")
-SET, VERDICTS, XLSX = DIR / "labels_set.jsonl", DIR / "labels_verdicts.jsonl", DIR / "labels_review.xlsx"
+PREFIX = os.environ.get("REVIEW_PREFIX", "")
+SET = DIR / f"{PREFIX}labels_set.jsonl"
+VERDICTS = DIR / f"{PREFIX}labels_verdicts.jsonl"
+XLSX = DIR / f"{PREFIX}labels_review.xlsx"
 CHOICES = CLASSES + ["unclear"]
 
 
@@ -22,12 +26,18 @@ def flat(text, n):
     return " ".join((text or "").split())[:n]
 
 
-def make(per_class):
+def make(per_class, source="train"):
     rng = random.Random(23)
     pool = collections.defaultdict(list)
-    for name in ("train", "val"):
-        for r in read(CLEAN / f"{name}.jsonl"):
-            pool[r["label"]].append((name, r))
+    if source == "collected":
+        for r in read(CLEAN / "collected.jsonl"):
+            if r["fresh"]:
+                r["key"] = f"{r['repo']}#{r['number']}"
+                pool[r["label"]].append(("collected", r))
+    else:
+        for name in ("train", "val"):
+            for r in read(CLEAN / f"{name}.jsonl"):
+                pool[r["label"]].append((name, r))
     rows = []
     for c in CLASSES:
         for name, r in rng.sample(pool[c], per_class):
@@ -130,5 +140,5 @@ def score():
     print("rows = the label in the data; columns = your answer; agreement = same class among non-unclear answers")
 
 
-{"make": lambda: make(int(sys.argv[2]) if len(sys.argv) > 2 else 50),
+{"make": lambda: make(int(sys.argv[2]) if len(sys.argv) > 2 else 50, sys.argv[3] if len(sys.argv) > 3 else "train"),
  "export": lambda: export("--force" in sys.argv), "import": import_, "score": score}[sys.argv[1]]()

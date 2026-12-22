@@ -42,6 +42,7 @@ jobs:
       - run: mypy
       - run: pytest
       - run: python scripts/agent/check_agent_files.py
+      - run: python scripts/data/verify_key_files.py
 
   audit:
     runs-on: ubuntu-latest

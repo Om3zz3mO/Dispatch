@@ -1,0 +1,13 @@
+title = "Dispatch gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "Generated key files hold row ids and hash prefixes of public issue text; scripts/data/verify_key_files.py checks them in CI"
+paths = [
+    '''^splits/task_a_v1/.*\.jsonl$''',
+    '''^evals/audits/task_a_v1.*\.jsonl$''',
+]
