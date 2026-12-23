@@ -1,0 +1,267 @@
+{
+  "labels_file_sha256": "5fbe5ea543452f061c84aaa8b8020d4617e8c2d61f20ca67e252248260df5fe4",
+  "models": {
+    "minilm_lr": {
+      "confusion": [
+        [
+          1638,
+          140,
+          261,
+          90
+        ],
+        [
+          110,
+          969,
+          177,
+          183
+        ],
+        [
+          49,
+          33,
+          152,
+          26
+        ],
+        [
+          23,
+          24,
+          17,
+          108
+        ]
+      ],
+      "macro-F1": "0.574 [0.555-0.593]",
+      "macro-F1 without question": "0.649 [0.628-0.667]",
+      "micro-F1": "0.717 [0.704-0.730]",
+      "per_class": {
+        "bug": {
+          "f1": 0.83,
+          "precision": 0.9,
+          "recall": 0.769
+        },
+        "documentation": {
+          "f1": 0.373,
+          "precision": 0.265,
+          "recall": 0.628
+        },
+        "feature": {
+          "f1": 0.744,
+          "precision": 0.831,
+          "recall": 0.673
+        },
+        "question": {
+          "f1": 0.351,
+          "precision": 0.25,
+          "recall": 0.585
+        }
+      }
+    },
+    "minilm_lr (prior-corrected)": {
+      "confusion": [
+        [
+          1950,
+          166,
+          6,
+          7
+        ],
+        [
+          214,
+          1189,
+          10,
+          26
+        ],
+        [
+          113,
+          100,
+          46,
+          1
+        ],
+        [
+          49,
+          78,
+          2,
+          43
+        ]
+      ],
+      "macro-F1": "0.576 [0.551-0.601]",
+      "macro-F1 without question": "0.674 [0.647-0.699]",
+      "micro-F1": "0.807 [0.795-0.819]",
+      "per_class": {
+        "bug": {
+          "f1": 0.875,
+          "precision": 0.838,
+          "recall": 0.916
+        },
+        "documentation": {
+          "f1": 0.345,
+          "precision": 0.558,
+          "recall": 0.25
+        },
+        "feature": {
+          "f1": 0.8,
+          "precision": 0.776,
+          "recall": 0.826
+        },
+        "question": {
+          "f1": 0.284,
+          "precision": 0.719,
+          "recall": 0.177
+        }
+      }
+    },
+    "tfidf_lr": {
+      "confusion": [
+        [
+          1686,
+          187,
+          186,
+          70
+        ],
+        [
+          112,
+          1089,
+          109,
+          129
+        ],
+        [
+          42,
+          24,
+          184,
+          10
+        ],
+        [
+          17,
+          22,
+          13,
+          120
+        ]
+      ],
+      "macro-F1": "0.651 [0.630-0.671]",
+      "macro-F1 without question": "0.705 [0.682-0.726]",
+      "micro-F1": "0.770 [0.756-0.782]",
+      "per_class": {
+        "bug": {
+          "f1": 0.846,
+          "precision": 0.908,
+          "recall": 0.792
+        },
+        "documentation": {
+          "f1": 0.479,
+          "precision": 0.365,
+          "recall": 0.698
+        },
+        "feature": {
+          "f1": 0.789,
+          "precision": 0.824,
+          "recall": 0.757
+        },
+        "question": {
+          "f1": 0.489,
+          "precision": 0.374,
+          "recall": 0.708
+        }
+      }
+    },
+    "tfidf_lr (prior-corrected)": {
+      "confusion": [
+        [
+          1951,
+          163,
+          12,
+          3
+        ],
+        [
+          219,
+          1192,
+          15,
+          13
+        ],
+        [
+          139,
+          60,
+          61,
+          0
+        ],
+        [
+          42,
+          66,
+          3,
+          61
+        ]
+      ],
+      "macro-F1": "0.631 [0.603-0.657]",
+      "macro-F1 without question": "0.726 [0.698-0.752]",
+      "micro-F1": "0.816 [0.804-0.827]",
+      "per_class": {
+        "bug": {
+          "f1": 0.871,
+          "precision": 0.83,
+          "recall": 0.916
+        },
+        "documentation": {
+          "f1": 0.49,
+          "precision": 0.792,
+          "recall": 0.355
+        },
+        "feature": {
+          "f1": 0.816,
+          "precision": 0.805,
+          "recall": 0.828
+        },
+        "question": {
+          "f1": 0.348,
+          "precision": 0.67,
+          "recall": 0.235
+        }
+      }
+    }
+  },
+  "n": 4000,
+  "paired": {
+    "tfidf_lr - minilm_lr: macro-F1": "0.076 [0.058-0.097]",
+    "tfidf_lr - minilm_lr: macro-F1 without question": "0.056 [0.038-0.074]",
+    "tfidf_lr - minilm_lr: micro-F1": "0.053 [0.038-0.068]"
+  },
+  "predictions_meta": {
+    "classes": [
+      "bug",
+      "feature",
+      "question",
+      "documentation"
+    ],
+    "created": "2026-12-23T09:27:53.607015+00:00",
+    "device": "cuda",
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "hub_sha_at_run": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "inputs": {
+      "train.jsonl": "154dafe1cd7556b8fb639576397ecc2875679d7575fdd19a33a56215ea4c8852",
+      "val.jsonl": "a00d13d68f21e7d8e09cfd86fdd927ca986817a8b018970ce521c0105feadffb"
+    },
+    "models": {
+      "minilm_lr": {
+        "chosen_C": 1.0,
+        "val_macro_f1_by_C": {
+          "0.3": 0.5735135206533304,
+          "1.0": 0.5743056022709483,
+          "10.0": 0.5714951636852782,
+          "3.0": 0.5736839180629334
+        }
+      },
+      "tfidf_lr": {
+        "chosen_C": 1.0,
+        "features": 316840,
+        "val_macro_f1_by_C": {
+          "0.3": 0.6411459385506951,
+          "1.0": 0.6508022757074601,
+          "10.0": 0.6381306699021678,
+          "3.0": 0.6443676757645942
+        }
+      }
+    },
+    "text": "title + first 2000 characters of body",
+    "versions": {
+      "sentence_transformers": "5.7.0",
+      "sklearn": "1.6.1",
+      "torch": "2.11.0+cu130"
+    }
+  },
+  "split": "val"
+}
