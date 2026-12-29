@@ -12,5 +12,9 @@
 | 2026-12-18 | Claude (chat) | Wrote the relevance freeze assuming every query has an earlier cluster member by issue number; 3 of 1,716 queries did not (creation time and issue number disagree for some transferred or imported issues) | The freeze aborted with "3 queries have no earlier cluster member" | Excluded the 3, recorded them in the manifest, capped the allowed number at 10; check ordering assumptions against the data before freezing |
 
 | 2026-12-19 | Claude (chat) | Exported the corpus text with ensure_ascii=False and read it with splitlines(), which also splits on U+2028 and U+0085, so the Kaggle run failed on row 0 | JSONDecodeError on the first line, in the notebook | Write JSONL with default escaping; read JSONL by iterating the file, not splitlines() |
+
 | 2026-12-21 | Claude (chat) | Planned to use kubernetes as a repo the classifier never sees, without checking whether NLBSE'23 contains it | The overlap check: 251 of 6,776 sampled kubernetes issues match NLBSE'23 text | Check data overlap before claiming a held-out repo; only numpy and airflow have near-zero matches |
+
 | 2026-12-22 | Claude (chat) | Named an id field `key` in committed JSONL; gitleaks' generic rule flagged 73 high-entropy ids as API keys and failed CI twice (task A freeze, label audit); I also did not look at the freeze run's result when it was pushed | CI annotations after the commits | Name id fields `uid` or `item`; allowlist narrowly only after a script verifies the content; check `gh run list` after every freeze commit |
+
+| 2026-12-23 | Claude (chat) | Set the project up around Gemini CLI's free tier without checking it still existed; it ended for individual accounts on June 18, 2026 | `gemini` not installed, then a search before giving install steps | Check that a tool's free tier still exists before planning around it |

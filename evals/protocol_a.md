@@ -22,6 +22,7 @@ that exclude zero; otherwise the baseline ships and the negative result is repor
 
 Paired macro-F1, TF-IDF minus MiniLM: +0.076 [+0.058, +0.097]. Best baseline: TF-IDF + LR.
 Still to run: the capped zero-shot LLM baseline.
+Chosen C: 1.0 for both (grid 0.3-10, interior; macro-F1 varied by at most 0.013).
 
 ## Limits
 Question and documentation labels are noisy (see evals/audits/task_a_v1.md). NLBSE'23 contains some
