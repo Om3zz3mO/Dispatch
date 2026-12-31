@@ -84,10 +84,12 @@ def claim_next(session: Session, *, now: datetime | None = None) -> Job | None:
     return job
 
 
-def complete(session: Session, job_id: int, *, now: datetime | None = None) -> bool:
+def complete(
+    session: Session, job_id: int, *, now: datetime | None = None, attempt: int | None = None
+) -> bool:
     when = now or utcnow()
-    job = session.get(Job, job_id, with_for_update=True)
-    if job is None or job.status != "running":
+    job = session.get(Job, job_id, with_for_update=True, populate_existing=True)
+    if job is None or job.status != "running" or attempt not in (None, job.attempts):
         session.rollback()
         return False
     job.status = "done"
@@ -97,11 +99,18 @@ def complete(session: Session, job_id: int, *, now: datetime | None = None) -> b
     return True
 
 
-def fail(session: Session, job_id: int, error: str, *, now: datetime | None = None) -> str | None:
+def fail(
+    session: Session,
+    job_id: int,
+    error: str,
+    *,
+    now: datetime | None = None,
+    attempt: int | None = None,
+) -> str | None:
     """Retry with backoff or dead-letter. Returns the new status, or None if not running."""
     when = now or utcnow()
-    job = session.get(Job, job_id, with_for_update=True)
-    if job is None or job.status != "running":
+    job = session.get(Job, job_id, with_for_update=True, populate_existing=True)
+    if job is None or job.status != "running" or attempt not in (None, job.attempts):
         session.rollback()
         return None
     job.last_error = error[:MAX_ERROR_CHARS]

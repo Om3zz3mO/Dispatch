@@ -18,3 +18,5 @@
 | 2026-12-22 | Claude (chat) | Named an id field `key` in committed JSONL; gitleaks' generic rule flagged 73 high-entropy ids as API keys and failed CI twice (task A freeze, label audit); I also did not look at the freeze run's result when it was pushed | CI annotations after the commits | Name id fields `uid` or `item`; allowlist narrowly only after a script verifies the content; check `gh run list` after every freeze commit |
 
 | 2026-12-23 | Claude (chat) | Set the project up around Gemini CLI's free tier without checking it still existed; it ended for individual accounts on June 18, 2026 | `gemini` not installed, then a search before giving install steps | Check that a tool's free tier still exists before planning around it |
+
+| 2026-12-31 | Claude (chat) | `complete` and `fail` in the queue used the job state already in memory, so a job taken back during a slow handler could still be marked done | A new worker test against Postgres returned "done" instead of "lost" | Re-read locked rows with `populate_existing`, pass the attempt number, and test concurrent changes from a second session |
