@@ -2,7 +2,7 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import create_engine, inspect
 
-EXPECTED = {"deliveries", "jobs", "audit_log"}
+EXPECTED = {"deliveries", "jobs", "audit_log", "proposals"}
 
 
 def tables(url: str) -> set[str]:
