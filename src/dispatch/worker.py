@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from dispatch.db import new_session
 from dispatch.models import Delivery, Job
 from dispatch.queue import claim_next, complete, fail, reclaim_stuck
+from dispatch.triage import triage
 
 Handler = Callable[[Session, Job, Delivery], None]
 
@@ -81,7 +82,7 @@ def log_only(session: Session, job: Job, delivery: Delivery) -> None:
 
 
 HANDLERS: dict[str, Handler] = {
-    "triage": log_only,
+    "triage": triage,
     "comment": log_only,
     "ci_investigate": log_only,
 }
